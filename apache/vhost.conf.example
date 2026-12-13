@@ -1,0 +1,24 @@
+# Add this to C:\xampp\apache\conf\extra\httpd-vhosts.conf, then restart Apache.
+# Adjust the absolute paths for your installation.
+<VirtualHost *:80>
+    ServerName docuconvert.local
+    DocumentRoot "C:/xampp/htdocs/DocuConvert/public"
+    LimitRequestBody 23068672
+    SetEnv DOCUCONVERT_STORAGE_DIR "C:/xampp/private/DocuConvert"
+    SetEnv DOCUCONVERT_PYTHON "C:/xampp/htdocs/DocuConvert/.venv/Scripts/python.exe"
+
+    Alias /assets/ "C:/xampp/htdocs/DocuConvert/frontend/assets/"
+    <Directory "C:/xampp/htdocs/DocuConvert/public">
+        Require all granted
+        AllowOverride None
+        Options -Indexes
+    </Directory>
+    <Directory "C:/xampp/htdocs/DocuConvert/frontend/assets">
+        Require all granted
+        AllowOverride None
+        Options -Indexes
+    </Directory>
+
+    ErrorLog "logs/docuconvert-error.log"
+    CustomLog "logs/docuconvert-access.log" common
+</VirtualHost>
